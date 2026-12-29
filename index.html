@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commit Quest — Keeper of the Chronicle</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="main-area">
+        <div id="game-root"></div>
+
+        <!-- Quest / objectives panel -->
+        <aside id="quest-panel" class="panel">
+          <h2 id="quest-title">Commit Quest</h2>
+          <ul id="quest-steps"></ul>
+          <div id="quest-hint" class="hidden"></div>
+        </aside>
+
+        <!-- Top bar: lane select + journal -->
+        <div id="top-bar">
+          <span class="logo">⚑ COMMIT QUEST <span class="proto">P0 prototype</span></span>
+          <span class="spacer"></span>
+          <label class="lane-label" for="lane-select">Lane</label>
+          <select id="lane-select" title="Difficulty lane (switch anytime)">
+            <option value="story">Story Mode</option>
+            <option value="adventurer">Adventurer</option>
+            <option value="speedrun">Speedrun</option>
+          </select>
+          <button id="journal-btn" title="Your personal command cheatsheet">📖 Journal</button>
+          <button id="terminal-btn" title="Toggle the Keeper's Terminal (~)">⌨ Terminal (~)</button>
+        </div>
+
+        <!-- Story-mode contextual action buttons -->
+        <div id="action-buttons"></div>
+
+        <!-- Dialogue overlay -->
+        <div id="dialogue" class="hidden">
+          <div id="dialogue-speaker"></div>
+          <div id="dialogue-text"></div>
+          <div id="dialogue-choices"></div>
+          <div id="dialogue-next">▼ Space / click</div>
+        </div>
+
+        <!-- Slide-up terminal -->
+        <div id="terminal-panel">
+          <div id="terminal-header">
+            <span>the Keeper's Terminal — real Git syntax works here</span>
+            <button id="terminal-close">✕</button>
+          </div>
+          <div id="terminal-mount"></div>
+        </div>
+
+        <!-- Command journal modal -->
+        <div id="journal-modal" class="hidden">
+          <div id="journal-card" class="panel">
+            <h2>📖 Command Journal</h2>
+            <p class="muted">Every command you've used, with your own examples. This is your personal cheatsheet.</p>
+            <div id="journal-list"></div>
+            <div class="row">
+              <button id="journal-export">Export as Markdown</button>
+              <button id="journal-close">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chronicle Map: the live commit DAG -->
+      <div id="chronicle-panel">
+        <div id="chronicle-header">
+          <span>🗺 THE CHRONICLE MAP <span class="muted">— your history, drawn live (`git log --graph` made visible)</span></span>
+          <span id="chronicle-status" class="muted">no chronicle yet — this land is unrecorded</span>
+        </div>
+        <div id="chronicle-scroll"><svg id="chronicle-svg"></svg></div>
+        <div id="chronicle-inspect" class="hidden"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
